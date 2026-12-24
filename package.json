@@ -12,7 +12,8 @@
     "build": "node scripts/build.js",
     "test:pages": "node scripts/pages-check.js",
     "test": "node --test",
-    "test:ui": "node scripts/browser.js"
+    "test:ui": "node scripts/browser.js",
+    "test:layout": "node scripts/layout-check.js"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.1",

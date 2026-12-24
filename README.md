@@ -4,7 +4,9 @@
 
 Prototype local d’une application compagnon non officielle pour **Hidden Agenda sur PS4**. Chaque joueur a sa propre session dans le navigateur, avec ses choix, son journal et ses informations confidentielles. Le jeu original s’exécute sur la console. L’APK a servi à l’analyse et aucune de ses ressources n’est requise pour démarrer.
 
-**État du projet** — En réseau local, deux clients WebSocket ont joué en mode Rivalité jusqu’au [résultat du premier objectif secret](docs/protocole.md#vérifications-sur-le-réseau-local). Le test couvre les votes opposés, le changement de vote, la prise de contrôle, la pause, le journal, les cartes privées et les scores. Le salon s’annonçait sous le nom « PS5 ». Ce nom ne permet pas de confirmer le modèle de console. Les tests de navigateur utilisent Chromium sur ordinateur. Une partie complète sur des téléphones Android et iOS reste à vérifier.
+**État du projet** — En réseau local, deux clients WebSocket ont joué en mode Rivalité jusqu’au [résultat du premier objectif secret](docs/protocole.md#vérifications-sur-le-réseau-local). Le test couvre les votes opposés, le changement de vote, la prise de contrôle, la pause, le journal, les cartes privées et les scores. Le salon s’annonçait sous le nom « PS5 ». Ce nom ne permet pas de confirmer le modèle de console.
+
+Sur un téléphone Android en portrait, les essais dans Chrome ont couvert le glissement sur le pavé, les commandes, les vues privées, le journal, le vote et le score avec une console simulée. Une partie complète sur Android et iOS reste à vérifier.
 
 <p>
   <img src="docs/accueil.png" width="30%" alt="Accueil sur téléphone">
@@ -104,11 +106,14 @@ Les écrans de choix directs couvrent les rôles, la confiance et les prédictio
 ```sh
 npm test
 npm run test:ui
+npm run test:layout
 npm run build
 npm run test:pages
 ```
 
-Les tests UDP restent sur des ports éphémères de la boucle locale, même pendant une partie réelle. Les tests d’interface utilisent Playwright. Installer les navigateurs avec `npx playwright install chromium webkit`. La suite couvre deux sessions, le rechargement en cours de vote, six connexions WebSocket, neuf formats d’écran et le parcours navigateur → relais → console simulée → navigateur. Elle vérifie aussi le lancement du relais extrait et la lecture d’un QR code de test sous Chromium.
+Les tests UDP restent sur des ports éphémères de la boucle locale, même pendant une partie réelle. Les tests d’interface utilisent Playwright. Installer les navigateurs avec `npx playwright install chromium webkit`. La suite couvre deux sessions, le rechargement en cours de vote, six connexions WebSocket et le parcours navigateur → relais → console simulée → navigateur.
+
+La commande `test:layout` vérifie le centrage du pointeur, les libellés, les zones tactiles et l’espace disponible sur 13 formats en portrait et paysage dans Chromium et WebKit. La commande `test:pages` vérifie le site sur neuf formats, le lancement du relais extrait et la lecture d’un QR code de test sous Chromium.
 
 ## Publication
 
