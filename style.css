@@ -11,7 +11,14 @@
   --body: Condensed, 'Arial Narrow', sans-serif;
   --display: Headline, Impact, sans-serif;
   --ui: Arial, sans-serif;
+  --gutter: 20px;
+  --left: max(var(--gutter), env(safe-area-inset-left));
+  --right: max(var(--gutter), env(safe-area-inset-right));
+  --game-width: 580px;
+  --header: 60px;
   font: 100%/1.35 var(--body);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   background: var(--bg);
   color: var(--text);
   overflow-wrap: anywhere;
@@ -19,7 +26,7 @@
 * { box-sizing: border-box }
 body {
   margin: 0 auto; max-width: 1280px; isolation: isolate;
-  padding: env(safe-area-inset-top) max(20px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px, env(safe-area-inset-left));
+  padding: env(safe-area-inset-top) var(--right) env(safe-area-inset-bottom) var(--left);
 }
 body::before, body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none }
 body::before {
@@ -39,6 +46,7 @@ button,input {
   padding: 10px 16px; background: var(--panel); color: inherit; font: 400 1.25rem var(--body);
 }
 button {
+  appearance: none;
   cursor: pointer; font-weight: 600; letter-spacing: .065em;
   transition: background .16s, color .16s, opacity .16s, border-color .16s; touch-action: manipulation;
 }
@@ -62,7 +70,7 @@ header { min-height: 60px; padding-block: 4px; border-bottom: 1px solid #ffffff3
 }
 #mode { font: 600 1rem var(--body); letter-spacing: .11em }
 #mode::before { content: ''; display: inline-block; background: currentColor; box-shadow: 0 0 9px #88b9ff; width: 7px; height: 7px; border-radius: 50%; margin: 0 10px 2px 0 }
-.playing header { justify-content: center; position: relative; border: none }
+.playing header { min-height: var(--header); justify-content: center; position: relative; border: none }
 .playing #mode { display: none }
 .playing #invite { position: absolute; right: 0; font-size: 0; gap: 0; min-width: 48px; justify-content: center }
 #home { max-width: 480px; min-height: calc(100svh - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin: auto; padding: 24px 0 32px; display: grid; align-content: center; gap: clamp(24px, 4vh, 52px); text-align: center }
@@ -94,18 +102,24 @@ fieldset { min-width: 0; margin: 23px 0 26px; border: 0; padding: 0 }
 }
 .slot:disabled { opacity: .48; text-decoration: line-through }
 #help { margin-top: 16px; text-wrap: balance }
-#game { max-width: 580px; padding: 0 0 calc(126px + env(safe-area-inset-bottom)); margin: auto }
-#game > .row { border-top: 1px solid var(--line); padding-block: 4px; background: #02030980 }
-#identity { font: 600 1.15rem var(--body); letter-spacing: .1em; margin-left: 8px }
+#game { max-width: var(--game-width); padding: 0 0 126px; margin: auto }
+#game > .row { flex-wrap: nowrap; border-top: 1px solid var(--line); padding-block: 4px; background: #02030980 }
+#identity { min-width: 0; flex-wrap: nowrap; white-space: nowrap; font: 600 1.15rem var(--body); letter-spacing: .1em; margin-left: 8px }
+#identity span { overflow: hidden; text-overflow: ellipsis }
+#identity::before, #leave { flex: none }
 #identity::before, .dot { content: ''; width: 17px; height: 17px; border: 3px solid var(--slot); box-shadow: 0 0 8px var(--slot); border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: 6px }
+#identity::before { margin-right: 0 }
 #leave { padding-right: 10px; color: var(--muted) }
 #content { margin-top: 24px; display: grid; gap: 18px; text-align: center }
 #content h2 { font-size: clamp(2.2rem, 8vw, 3rem) }
 #content > .meta { margin-bottom: -6px }
 .score { padding: 12px; background: var(--panel); border-block: 1px solid var(--line) }
 .score h2 { margin-top: 6px; text-shadow: 0 0 18px var(--slot) }
-#game:has(.touch) { padding-bottom: max(14px, env(safe-area-inset-bottom)) }
-#game:has(.touch) #content { margin-top: 12px; gap: 12px }
+#game:has(.touch) { display: flex; flex-direction: column; padding-bottom: 14px }
+#game:has(#pad) {
+  min-height: calc(100dvh - var(--header) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+#game:has(.touch) #content { display: flex; flex-direction: column; flex: 1; margin-top: 12px; gap: 12px }
 #game:has(.touch) .card { padding: 10px 12px; gap: 4px }
 .card,.sealed { padding: 20px; background: var(--panel); border-block: 1px solid var(--line); display: grid; gap: 10px }
 .card .meta { color: var(--muted) }
@@ -126,27 +140,33 @@ fieldset { min-width: 0; margin: 23px 0 26px; border: 0; padding: 0 }
 .roster li { padding: 13px 20px; border-top: 1px solid var(--line) }
 .roster .dot { margin-right: 16px }
 #pad {
-  position: relative; overflow: hidden; min-height: max(215px,47svh); border-block: 1px solid #fff9;
+  position: relative; overflow: hidden; flex: 1; min-height: 12rem; border-block: 1px solid #fff9;
   background: linear-gradient(90deg, #193e7540,#17082230 65%,#43131b42);
   touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .marker {
-  width: min(105px, 18svh); aspect-ratio: 1; position: absolute; top: 45%; left: 50%; border-radius: 50%;
+  height: min(105px, 34%); aspect-ratio: 1; position: absolute; top: 50%; left: 50%; border-radius: 50%;
   border: 3px solid white; box-shadow: 0 0 24px var(--slot); transform: translate(-50%, -50%); pointer-events: none;
 }
 .marker::before { content: ''; position: absolute; inset: 22%; border-radius: 50%; background: white }
-.instruction { position: absolute; bottom: 7%; left: 12%; right: 12%; font-size: 1.2rem }
+.instruction {
+  position: absolute; bottom: clamp(8px, 12% - 16px, 36px); left: 5%; right: 5%; max-width: 34ch; margin: auto;
+  font-size: clamp(1rem, 2.3svh, 1.2rem); line-height: 1.2; text-wrap: balance;
+}
 #pad.active .instruction { opacity: 0 }
 #pad.active .marker::before { background: var(--slot) }
 nav, .categories {
-  display: flex; padding: 10px 4px; background: #030408ec; border-block: 1px solid var(--line); gap: 6px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 10px 0; background: #030408ec; border-block: 1px solid var(--line);
 }
 nav:not(.touch) {
-  position: fixed; bottom: 0; z-index: 1; left: 50%; transform: translateX(-50%); width: min(100%, 600px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: fixed; bottom: 0; z-index: 1; left: var(--left); right: var(--right); max-width: var(--game-width); margin: auto;
   padding-bottom: max(10px, env(safe-area-inset-bottom));
 }
 nav button,.categories button {
-  position: relative; flex: 1 1 0; min-width: 0; background: transparent; color: var(--text); font-size: .99rem;
+  position: relative; display: grid; align-content: start; justify-items: center; line-height: 1.2;
+  min-width: 0; background: transparent; color: var(--text); font-size: 1rem;
   font-weight: 400; text-align: center; border: 0; padding: 4px 0;
 }
 nav svg,.categories svg { width: 46px; height: 46px; padding: 7px; border: 2px solid currentColor; border-radius: 50%; margin: 0 auto 6px; stroke-width: 1.55 }
@@ -160,7 +180,7 @@ nav .new::after {
   content: attr(data-credits); position: absolute; top: 0; left: calc(50% + 10px);
   min-width: 21px; line-height: 21px; font-weight: 600; border-radius: 50%; color: var(--bg); background: white;
 }
-.touch button { letter-spacing: .025em; align-self: start }
+.touch button { letter-spacing: .025em }
 .categories { background: transparent; padding: 0; gap: 0; border-top: 0 }
 .categories button { border: 1px solid var(--line); font-size: 1rem; letter-spacing: .02em; padding: 9px 0 }
 .categories [aria-pressed=true] { background: var(--panel); border-color: #fff }
@@ -174,18 +194,20 @@ dialog p,dialog button { margin-top: 16px }
 dialog img { display: block; width: min(100%,240px); margin: 20px auto 8px }
 #codes { text-align: center }
 @media (min-width: 820px) {
-  body { padding-inline: 5vw }
+  :root { --gutter: 5vw }
   #home { max-width: 1080px; grid-template-columns: 1fr 1fr; align-items: center; gap: 7vw }
   #title { font-size: min(10vw,8.5rem); margin-bottom: 28px }
   #title.original { width: min(36vw,410px) }
   #intro { font-size: 1.35rem }
   #join { padding: 38px clamp(20px,3vw,52px); background: #02040aad; border-block: 1px solid var(--line) }
   #server { font-size: 1.8rem; margin-bottom: 32px }
-  #pad { min-height: 45svh }
   .playing #invite { font-size: 1rem; gap: 8px }
 }
 @media (max-width: 355px),(min-width:820px) and (max-width:865px) {
   #slots { grid-template-columns: repeat(3, minmax(0,1fr)) }
+}
+@media (max-width: 360px) {
+  .touch button, .categories button { font-size: .9rem; letter-spacing: .01em }
 }
 @media (max-height: 680px) {
   #home { gap: 18px; padding-top: 16px }
@@ -193,16 +215,21 @@ dialog img { display: block; width: min(100%,240px); margin: 20px auto 8px }
   #title.original { width: min(210px, 25svh) }
   #server { margin-bottom: 14px }
   fieldset { margin-block: 16px }
-  .playing header { min-height: 46px }
+  .playing { --header: 46px }
   #content { margin-top: 12px; gap: 12px }
 }
 @media (orientation:landscape) and (max-height:520px) {
+  .playing { --header: 0px }
   .playing header { display: none }
-  #game:has(.touch) { max-width: 100%; display: grid; grid-template-columns: minmax(200px,30%) 1fr; padding-bottom: 0 }
-  #game:has(.touch) #content { margin: 0; grid-column: 2; grid-row: 1 / span 2 }
-  nav.touch { flex-wrap: wrap }
-  nav.touch button { flex-basis: 44% }
-  #pad { min-height: 70svh }
+  #identity { font-size: 1rem; letter-spacing: .045em; gap: 5px }
+  #game:has(.touch) {
+    max-width: 100%; display: grid; grid-template-columns: minmax(216px,30%) minmax(0,1fr);
+    grid-template-rows: auto 1fr; column-gap: 14px; padding-block: 10px;
+  }
+  #game:has(.touch) #content { margin: 0; gap: 8px; grid-column: 2; grid-row: 1 / span 2 }
+  #game:has(.touch) .card, .score { padding-block: 6px }
+  #content .score h2 { margin-top: 0; font-size: 2rem }
+  nav.touch { grid-template-columns: repeat(2, minmax(0,1fr)); align-self: start; row-gap: 8px }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 .back { color:white; font-size:1.15rem; text-decoration:none; padding:10px 0 }

@@ -209,8 +209,8 @@ function pad() {
     x = Math.min(1, Math.max(0, e.clientX / window.innerWidth))
     y = Math.min(1, Math.max(0, e.clientY / window.innerHeight))
     changed = true
-    marker.style.left = (e.clientX - rect.left) + 'px'
-    marker.style.top = (e.clientY - rect.top) + 'px'
+    marker.style.left = (e.clientX - rect.left - el.clientLeft) + 'px'
+    marker.style.top = (e.clientY - rect.top - el.clientTop) + 'px'
   }
   function move(down) {
     send('move', { down, x, y })
@@ -390,7 +390,7 @@ function render(force = false) {
       p.phase === 'connected' && !p.ended && (!p.agenda || p.agenda.read)) return
   activePad?.()
   previous = signature
-  $('identity').textContent = p.name + ' · ' + (p.slot + 1)
+  $('identity').replaceChildren(node('span', p.name), '· ' + (p.slot + 1))
   color($('identity'), p.color)
   color($('game'), p.color)
   const out = $('content')
