@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+*.apk
+*.obb
+*.pak
+*.so
+*.pcap*
+*.log
+/local/
+/.codex-attachments/
+/dist/
+/dist-stage-*/
+/artifacts/

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05060a">
+  <title>Hidden Agenda · Compagnon web</title>
+  <link rel="icon" href="/cursor.svg">
+  <link rel="preload" href="/title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <span id="mode" class="meta">Connexion…</span>
+    <span id="brand" hidden>Hidden Agenda</span>
+    <button id="invite" class="quiet" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM14 13v5h5v4m-5 0v-1m5-7h3v3"/></svg>Inviter</button>
+  </header>
+  <main>
+    <section id="home">
+      <div class="poster">
+        <h1 id="title">Hidden <span>Agenda</span></h1>
+        <p class="meta">Compagnon web</p>
+        <p id="intro">Connexion au relais local…</p>
+      </div>
+      <form id="join">
+        <h2 id="server">Recherche en cours</h2>
+        <label for="name">Ton pseudo</label>
+        <input id="name" name="name" maxlength="16" required placeholder="Entre ton nom" autocomplete="nickname">
+        <fieldset><legend>Choisis ta couleur</legend><div id="slots"></div></fieldset>
+        <button id="joinButton" class="primary" disabled>Rejoindre la partie <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12h10m-5-5 5 5-5 5"/></svg></button>
+        <p class="note" id="help"></p>
+      </form>
+    </section>
+    <section id="game" hidden>
+      <div class="row"><strong id="identity"></strong><button class="quiet" id="leave">Quitter</button></div>
+      <nav id="controls" aria-label="Dossier personnel">
+        <button id="pause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg><span>Pause</span></button>
+        <button data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>Partie</button>
+        <button data-tab="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5q6-1 10 2 4-3 10-2v14q-6-1-10 2-4-3-10-2zM12 7v14"/></svg>Journal</button>
+        <button data-tab="private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>Privé</button>
+        <button id="take" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 4v1" stroke-width="3"/></svg><span>Contrôle</span></button>
+      </nav>
+      <div id="content"></div>
+    </section>
+  </main>
+  <div id="notice" role="status" hidden></div>
+  <dialog id="share">
+    <h2>Inviter l’équipe</h2>
+    <p>Sur le même Wi-Fi, scanne le code de l’ordinateur avec chaque téléphone.</p>
+    <div id="codes"></div>
+    <form method="dialog"><button class="primary">Fermer</button></form>
+  </dialog>
+  <dialog id="exit">
+    <h2>Quitter la table ?</h2>
+    <p>Ta place sera libérée sur le relais. Une fois la partie lancée, tu risques de ne plus pouvoir la rejoindre.</p>
+    <form method="dialog"><button value="leave" class="primary">Quitter ma place</button><button>Rester</button></form>
+  </dialog>
+</body>
+</html>

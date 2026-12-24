@@ -1,0 +1,30 @@
+{
+  "name": "hidden-agenda-web",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "console": "node server.js --ps4 --lan",
+    "build": "node scripts/build.js",
+    "test:pages": "node scripts/pages-check.js",
+    "test": "node --test",
+    "test:ui": "node scripts/browser.js"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "qrcode": "1.5.4",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "jsqr": "^1.4.0",
+    "playwright": "1.66.1"
+  }
+}

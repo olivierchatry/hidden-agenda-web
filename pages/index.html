@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03070c">
+  <meta name="description" content="Rejoins une partie de Hidden Agenda sur PlayStation depuis ton navigateur ou essaie l’enquête solo Quai 17. Compagnon web non officiel.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Hidden Agenda · Compagnon web</title>
+  <link rel="icon" href="./cursor.svg">
+  <link rel="preload" href="./title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./quai.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./portal.css">
+  <script type="module" src="./portal.js"></script>
+</head>
+<body class="cover">
+  <header>
+    <div class="signature">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11V3h8m10 0h8v8M3 21v8h8m10 0h8v-8"/><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>
+      <span>Compagnon web</span>
+    </div>
+    <button class="quiet" id="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.2"/></svg> Aide</button>
+  </header>
+  <main>
+    <div class="scene">
+      <h1 id="title">Hidden <span>Agenda</span></h1>
+      <p class="tagline">Une enquête à plusieurs.<br>Des objectifs à garder secrets.</p>
+      <div class="actions">
+        <button id="joinParty" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M6 6h4v4H6zm8 0h4v4h-4zM6 14h4v4H6zm8 0h2v2h2m-4 2h1m3-4v1"/></svg>
+          Rejoindre une partie
+        </button>
+        <a href="./demo/" class="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Essayer la démo solo</a>
+        <button class="quiet" id="host"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1"/><path d="M8 21h8m-4-4v4"/></svg>Héberger une partie</button>
+      </div>
+      <noscript>Active JavaScript pour ouvrir le compagnon.</noscript>
+    </div>
+  </main>
+  <footer>
+    <span>Projet non officiel</span>
+    <a href="https://github.com/olivierchatry/hidden-agenda-web" rel="noreferrer">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+  </footer>
+  <dialog id="connect" aria-labelledby="joinTitle">
+    <form method="dialog"><button class="close" aria-label="Fermer">×</button></form>
+    <h2 id="joinTitle">Rejoindre une partie</h2>
+    <p>Connecte-toi au Wi-Fi de la console. L’hôte affiche le QR code avec le bouton <strong>Inviter</strong> sur son ordinateur.</p>
+    <button id="scan" class="primary">Scanner le QR code</button>
+    <video id="camera" autoplay muted playsinline hidden></video>
+    <p id="cameraStatus" role="status" hidden></p>
+    <form id="link" autocomplete="off">
+      <label for="address">Ou colle le lien d’invitation</label>
+      <input id="address" type="url" required placeholder="http://192.168.…" autocomplete="off" spellcheck="false" autocapitalize="off">
+      <p id="invalid" role="alert" hidden></p>
+      <button>Ouvrir le salon</button>
+    </form>
+    <button class="textAction" data-host>Créer un salon sur mon ordinateur</button>
+  </dialog>
+  <dialog id="setup" aria-labelledby="setupTitle">
+    <form method="dialog"><button class="close" aria-label="Fermer">×</button></form>
+    <h2 id="setupTitle">Héberger une partie</h2>
+    <p>Un seul ordinateur fait le lien entre la PlayStation et les navigateurs de tous les joueurs.</p>
+    <ol>
+      <li>Sur Mac, Windows ou Linux, installe <a href="https://nodejs.org/fr/download" rel="noreferrer" target="_blank">Node.js 22 ou plus récent</a>.</li>
+      <li>Télécharge et décompresse le relais. Lance <strong>Lancer.cmd</strong> sous Windows ou <strong>Lancer.command</strong> sur Mac. Dans un terminal, utilise <code>node relais.mjs</code>.</li>
+      <li>Lance Hidden Agenda sur la console. Garde le relais ouvert, puis clique sur <strong>Inviter</strong> pour partager le QR code avec les joueurs sur le même Wi-Fi.</li>
+    </ol>
+    <a href="./hidden-agenda-relais.zip" class="primary" download>Télécharger le relais</a>
+    <a href="http://127.0.0.1:4173/" rel="noreferrer" class="textAction">Ouvrir le relais sur cet ordinateur</a>
+  </dialog>
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <form method="dialog"><button class="close" aria-label="Fermer">×</button></form>
+    <h2 id="helpTitle">Comment jouer ?</h2>
+    <h3>Avec la PlayStation</h3>
+    <p>Lance le jeu et le relais sur le même réseau. Chaque joueur scanne le QR code de l’hôte et choisit une couleur. Attends que tout le monde soit là avant de démarrer.</p>
+    <p>Glisse le doigt sur le pavé pour viser une case sur la TV. Sur ordinateur, utilise la souris ou les flèches. Garde ta carte secrète et consulte le journal pour retrouver les indices.</p>
+    <h3>Sans console</h3>
+    <p>La démo solo propose une enquête originale d’une minute, « Quai 17 ». Elle fonctionne dans cet onglet, sans installation.</p>
+    <button class="primary" data-host>Configurer le relais</button>
+    <a class="textAction" href="./demo/">Essayer la démo solo</a>
+  </dialog>
+</body>
+</html>

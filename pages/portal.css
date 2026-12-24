@@ -1,0 +1,100 @@
+.cover {
+  background: #02070d; max-width: none; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding: max(14px,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left));
+}
+.cover::before {
+  background: linear-gradient(0deg,#02050bec,transparent 25%,transparent 80%,#04081070),
+    linear-gradient(90deg,#01061088,transparent 62%), url(./quai.webp) 70% center/cover no-repeat;
+}
+.cover::after { opacity: .09 }
+.cover header,footer,.signature,footer a,.actions a,dialog a.primary,.textAction {
+  display:flex; align-items:center;
+}
+.cover header,footer { justify-content:space-between; border:0; gap:10px }
+.signature { gap:14px; font:bold .72rem/1.3 var(--ui); letter-spacing:.25em; text-transform:uppercase }
+.signature svg { width:32px; height:32px; flex:none }
+#guide { letter-spacing:.12em }
+.cover main { align-self:center; padding: 3vh 0 3vh 4vw }
+.scene { width:min(440px,44vw) }
+.cover #title {
+  margin:0; font-size:clamp(5rem,min(11vw,16vh),10rem); line-height:.85;
+  font-weight:400; letter-spacing:.02em; background-size:320px 220px;
+}
+.cover #title span { padding-left:.55em }
+.tagline {
+  margin:clamp(20px,4vh,42px) 0; color:#e7edf7; font-size:clamp(1.25rem,2.4vh,1.65rem);
+  line-height:1.28; text-shadow:0 2px 6px black;
+}
+.tagline::before { content:""; display:block; margin-bottom:16px; height:3px; width:45px; background:#ff4159; box-shadow:0 0 15px #e4163d99 }
+.actions { display:grid; gap:12px; max-width:370px }
+.actions a,.actions button,.cover .primary,.textAction {
+  justify-content:center; text-decoration:none; text-transform:uppercase; text-align:center;
+  gap:14px; padding:12px 14px; min-height:58px; font:600 1.24rem/1.15 var(--body); letter-spacing:.075em;
+}
+.actions .demo { color:white; background:#071220a6; border:1px solid #b2c2dba8 }
+.actions .quiet { font-size:1.04rem; min-height:48px; color:#d5deed }
+.actions svg { flex:none; width:24px; height:24px }
+.actions .demo:hover { border-color:white; background:#213651 }
+.actions .quiet:hover,.textAction:hover { color:white; text-decoration:underline; text-underline-offset:5px }
+footer { min-height:50px; border-top:1px solid #ffffff36; color:#adb9c8; font:600 .92rem var(--body); text-transform:uppercase; letter-spacing:.13em }
+footer a { color:#eee; min-height:44px; gap:4px; text-decoration:none }
+footer svg { width:18px; height:18px }
+.cover dialog {
+  width:min(460px,94vw); max-width:none; max-height:90vh; max-height:90dvh; padding:30px 26px 18px;
+  background:linear-gradient(152deg,#112238,#04080f 45%); text-align:left; overscroll-behavior:contain;
+}
+.cover dialog::backdrop { background:#01040ace; backdrop-filter: blur(7px) }
+.cover dialog h2 { margin-right:40px }
+.cover dialog h3 { margin-top:1em }
+.cover dialog a:not(.primary) { color:#e3edff }
+.cover dialog .close { position:absolute; top:12px; right:12px; width:44px; min-height:44px; border:0; background:transparent; font:2rem/1 Arial; margin:0; padding:0 }
+.cover dialog p,li { line-height:1.35; font-size:1.2rem; color:#d4dfef }
+.cover ol { padding-left:1.3em }
+.cover li { margin-bottom:.65em }
+.cover code { font-size:.9rem; color:white; white-space:nowrap }
+.cover .textAction { margin-top:4px; border:0; background:none; font-size:1rem; text-decoration:underline; text-underline-offset:4px }
+.cover dialog .primary { margin-top:20px }
+#link { margin-block:24px 12px }
+#address { text-align:left; margin-top:8px }
+#camera { display:block; max-width:100%; max-height:32vh; margin:12px auto; background:black }
+#invalid { color:#ffb5af }
+@media (max-aspect-ratio: 1/1) {
+  .cover::before { background:linear-gradient(0deg,#030710 3%,#01050b95 38%,transparent 63%,#01030a70),linear-gradient(90deg,#000916b3,transparent 80%), url(./quai.webp) 80% top/auto 85% no-repeat }
+  .cover main { padding-left:2vw }
+  .scene { width:min(450px,84vw) }
+  .cover #title { font-size:clamp(4.5rem,min(16vw,14vh),9rem) }
+}
+@media (max-width:620px) {
+  .cover { padding-inline:max(6vw, env(safe-area-inset-left)) max(6vw,env(safe-area-inset-right)) }
+  .cover::before { background:linear-gradient(0deg,#02060e 25%,#01060c6e 54%,transparent 76%,#01030a94),linear-gradient(90deg,#01081268,transparent 83%),url(./quai.webp) 85% top/auto 76% no-repeat }
+  .signature { gap:9px; font-size:.63rem; letter-spacing:.16em }
+  .signature svg { width:26px }
+  .cover main { padding:clamp(42px,11vh,118px) 0 3vh; align-self:end }
+  .scene { width:100% }
+  .cover #title { font-size:clamp(4rem,min(21vw,12vh),7rem); filter:drop-shadow(0 2px 6px #0009) }
+  .actions { max-width:none; gap:10px }
+  .tagline { margin-block:24px; font-size:1.27rem }
+  .actions a,.actions button { font-size:1.12rem; min-height:54px }
+  footer { font-size:.8rem }
+  .cover dialog { padding:26px 19px 12px }
+}
+@media (max-height:620px) and (min-width:621px) {
+  .cover main { padding:10px 0 }
+  .scene { width:min(540px,77vw); display:grid; grid-template-columns:1fr 1.3fr; align-items:center; gap:16px }
+  .cover #title { font-size:clamp(3.2rem,7.2vw,5rem) }
+  .tagline { display:none }
+  .actions button,.actions a { font-size:1.05rem; min-height:48px; padding:8px 10px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .scene { animation:appear .45s ease-out both }
+  @keyframes appear { from { opacity:0; transform:translateY(8px) } }
+}
+@media (max-height:650px) and (max-width:620px) {
+  .cover main { padding:20px 0 8px }
+  .tagline { margin-block:16px; font-size:1.14rem }
+  .tagline::before { margin-bottom:10px }
+  .actions { gap:7px }
+  .actions a,.actions button { min-height:48px; padding:9px 10px }
+  .cover header { min-height:48px }
+}
